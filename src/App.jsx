@@ -14,7 +14,7 @@ import Admin from "./pages/admin";
 import Login from "./pages/Login";
 import Order from "./pages/Order";
 import ManageOrders from "./pages/ManageOrders";
-import { API_URL } from './config';
+import { API_URL } from '../config';
 
 import "./App.css";
 

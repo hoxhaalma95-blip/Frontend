@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { STORAGE_URL } from '../config';
-import { API_URL } from './config';
+import { API_URL } from '../config';
 
 function Order() {
   const location = useLocation();

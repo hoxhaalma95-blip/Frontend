@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_URL, STORAGE_URL } from './config';
+import { API_URL, STORAGE_URL } from '../config';
 
 function Shop() {
   const navigate = useNavigate();
