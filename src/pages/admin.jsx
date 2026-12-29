@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { API_URL } from '../config';
+import { API_URL, STORAGE_URL } from '../config';
 
-const IMAGE_BASE_URL = `${API_URL}/storage/`;
+const IMAGE_BASE_URL = `${STORAGE_URL}/`;
 
 function Admin() {
   const [products, setProducts] = useState([]);
@@ -431,7 +431,7 @@ function Admin() {
               </label>
 
               <p style={styles.helper}>
-                Select up to 10 photos at once. Maximum 5 MB per photo.
+                Select up to 10 photos at once. Maximum 20 MB per photo.
               </p>
 
               <input
