@@ -1,7 +1,8 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { API_URL } from '../config';
 
-const API_URL = "http://127.0.0.1:8003";
+
 
 function ManageOrders() {
   const [orders, setOrders] = useState([]);
@@ -17,7 +18,7 @@ function ManageOrders() {
 
       const token = localStorage.getItem("adminToken");
 
-      const response = await fetch("/api/orders", {
+      const response = await fetch(`${API_URL}/api/orders`, {
         headers: {
           Accept: "application/json",
           Authorization: `Bearer ${token}`,
@@ -47,7 +48,7 @@ function ManageOrders() {
 
       const token = localStorage.getItem("adminToken");
 
-      const response = await fetch(`/api/orders/${id}/status`, {
+      const response = await fetch(`${API_URL}/api/orders/${id}/status`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

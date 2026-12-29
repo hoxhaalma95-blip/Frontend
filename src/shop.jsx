@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL, STORAGE_URL } from './config';
 
 function Shop() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ function Shop() {
   const imageUrl = (path) => {
     if (!path) return "";
     if (path.startsWith("http")) return path;
-    return `http://127.0.0.1:8003/storage/${path}`;
+    return `${STORAGE_URL}/${path}`;
   };
 
   // Merr fotografinë kryesore dhe të gjitha fotografitë tjera
@@ -36,7 +37,7 @@ function Shop() {
   };
 
   useEffect(() => {
-    fetch("/api/products", {
+    fetch(`${API_URL}/api/products`, {
       headers: {
         Accept: "application/json",
       },

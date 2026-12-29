@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
+import { API_URL } from '../config';
 
-const IMAGE_BASE_URL = "http://127.0.0.1:8003/storage/";
+const IMAGE_BASE_URL = `${API_URL}/storage/`;
 
 function Admin() {
   const [products, setProducts] = useState([]);
@@ -28,7 +29,7 @@ function Admin() {
   // Ngarkimi i produkteve
   const loadProducts = async () => {
     try {
-      const response = await fetch("/api/products", {
+      const response = await fetch(`${API_URL}/api/products`, {
         headers: {
           Accept: "application/json",
           Authorization: `Bearer ${token}`,
@@ -166,8 +167,8 @@ function Admin() {
     try {
       const response = await fetch(
         editingId
-          ? `/api/products/${editingId}`
-          : "/api/products",
+        ? `${API_URL}/api/products/${editingId}`
+: `${API_URL}/api/products`,
         {
           method: "POST",
           headers: {
@@ -234,7 +235,7 @@ function Admin() {
 
     try {
       const response = await fetch(
-        `/api/product-images/${imageId}`,
+        `${API_URL}/api/product-images/${imageId}`,
         {
           method: "DELETE",
           headers: {
@@ -271,7 +272,7 @@ function Admin() {
     }
 
     try {
-      const response = await fetch(`/api/products/${id}`, {
+      const response = await fetch(`${API_URL}/api/products/${id}`, {
         method: "DELETE",
         headers: {
           Accept: "application/json",

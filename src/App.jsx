@@ -34,7 +34,7 @@ function LogoutButton({ onLogout }) {
     const token = localStorage.getItem("adminToken");
 
     try {
-      await fetch("/api/logout", {
+      await fetch(`${API_URL}/api/logout`, {
         method: "POST",
         headers: {
           Accept: "application/json",

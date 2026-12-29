@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { STORAGE_URL } from '../config';
 
 function Order() {
   const location = useLocation();
@@ -61,7 +62,7 @@ function Order() {
     try {
       setLoading(true);
 
-      const response = await fetch("/api/orders", {
+      const response = await fetch(`${API_URL}/api/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -319,10 +320,10 @@ function Order() {
 
           <div className="summary-product-image">
             {product.image ? (
-              <img
-                src={`http://127.0.0.1:8003/storage/${product.image}`}
-                alt={product.name}
-              />
+             
+             
+                <img src={`${STORAGE_URL}/${product.image}`} alt={product.name} />
+                
             ) : (
               <span>No image available</span>
             )}
